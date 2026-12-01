@@ -1,205 +1,156 @@
 # CHETAK – An Intelligent Wearable System for Student Safety and Emergency Response
 
-\<p align="center">   \<strong>Detect • Identify • Locate • Alert • Respond\</strong> \</p>
+<p align="center">
+  <strong>Detect • Identify • Locate • Alert • Respond</strong><br>
+  A wearable student-safety concept that aims to connect students with timely help during emergencies.
+</p>
 
-\<p align="center">   A smart wearable ID card concept designed to strengthen student safety through emergency alerts, location tracking, and health-related monitoring. \</p>
+<p align="center">
+  <a href="https://chetak-sandy.vercel.app/"><strong>🌐 View Live Demo</strong></a>
+  &nbsp;•&nbsp;
+  <a href="https://github.com/Gourishi/chetak"><strong>💻 GitHub Repository</strong></a>
+</p>
 
 ---
 
-## 🚀 About CHETAK
+## About CHETAK
 
-**CHETAK** is an intelligent wearable student ID card designed to make educational campuses safer and more responsive during emergencies.
+CHETAK is our attempt to make a student ID card more useful than a means of identification. We are developing an intelligent wearable system that can help students seek assistance when they face an emergency or feel unsafe on campus.
 
-Traditional student ID cards mainly serve identification purposes. CHETAK aims to take this a step further by integrating embedded systems, sensors, GPS technology, and wireless communication into a compact wearable device.
+Students may experience situations such as bullying, harassment, accidents, or medical emergencies where asking for help and sharing their location can be difficult. CHETAK aims to make this process easier by bringing together embedded electronics, GPS, sensors, and wireless communication in a compact wearable form.
 
-The system is designed to help students send emergency alerts, share their location, and provide useful health-related readings when assistance is needed.
+The proposed system includes an SOS button, an incident-reporting button, location tracking, a display, camera capability, and sensor-based monitoring. When a student triggers an alert, the system is intended to collect relevant information and share it with an authorized response platform so that the concerned people can coordinate assistance.
 
-Our vision is simple: **Turn an ordinary student ID card into a smart safety companion.**
+Our approach follows five steps:
 
-## 🎯 Problem Statement
+**Detect → Identify → Locate → Alert → Respond**
 
-Students may face situations such as bullying, harassment, medical emergencies, accidents, or other safety threats on campus. In such situations, getting help quickly and communicating their location can be difficult.
+Our goal is to make emergency assistance more accessible and help create a safer, more responsive campus environment.
 
-CHETAK aims to address these challenges through an accessible, technology-driven emergency response system.
+## Prototype Gallery
 
-## 💡 Key Features
+### Hardware prototype
 
-- **🆘 SOS Emergency Alert:** A dedicated button to initiate an emergency alert.
-- **📍 GPS Location Tracking:** Uses GPS technology to obtain the student's location.
-- **⚠️ Incident Reporting:** A separate button for reporting safety-related incidents.
-- **❤️ Health-Related Monitoring:** Integrates sensors to collect selected physiological readings.
-- **📷 Camera Integration:** ESP32-CAM for potential visual verification and monitoring applications.
-- **📡 Wireless Communication:** ESP32-based connectivity for transmitting information.
-- **🔔 Emergency Indicators:** Buzzer and LED indicators for alerts and device status.
-- **📟 OLED Display:** Displays relevant device information and status.
+The prototype assembly brings the controller, display, camera, GPS module, and user input components together on a single development board.
 
-*Feature availability depends on hardware integration, firmware development, and testing.*
+![CHETAK hardware prototype](assets/chetak-hardware-prototype.webp)
 
-## ⚙️ Hardware Components
+### Wearable enclosure
 
-| Component           | Purpose                                |
-| ------------------- | -------------------------------------- |
-| ESP32 DevKit V1     | Main microcontroller                   |
-| ESP32-CAM           | Camera functionality                   |
-| MPU6050             | Motion and orientation sensing         |
-| MAX30102            | Heart-rate and SpO₂-related sensing    |
-| DS18B20             | Temperature sensing                    |
-| NEO-6M GPS          | Location tracking                      |
-| SSD1306 OLED        | Information display                    |
-| SOS Button          | Emergency alert activation             |
-| Report Button       | Incident reporting                     |
-| Active Buzzer       | Audible alerts                         |
-| Red & Green LEDs    | Emergency and normal status indication |
-| 3.7V Li-Po Battery  | Portable power supply                  |
-| TP4056 USB-C Module | Battery charging                       |
+The enclosure demonstrates how the electronics can be arranged in a compact, ID-card-style wearable form, with access to the display, camera, buttons, and status indicators.
 
-## 🔄 How CHETAK Works
+![CHETAK enclosure prototype](assets/chetak-enclosure-prototype.jpg)
 
-The proposed system follows a simple emergency response workflow:
+## Key Features
 
-1. **Detect:** Sensors and user inputs identify a possible emergency or safety concern.
-2. **Identify:** The system is associated with the student's identification.
-3. **Locate:** GPS obtains the available location information.
-4. **Alert:** The emergency event can be communicated to the designated response system.
-5. **Respond:** Authorized personnel can use the received information to coordinate assistance.
+- **SOS emergency activation:** A dedicated button to initiate an emergency alert.
+- **Incident reporting:** A separate user input for reporting a safety concern.
+- **GPS-based location:** Designed to obtain location information through a GPS module.
+- **Sensor integration:** Supports motion and other sensor-based monitoring, depending on the final hardware configuration.
+- **Camera capability:** ESP32-CAM module for potential visual verification and monitoring use cases.
+- **On-device feedback:** OLED display, buzzer, and LED indicators for device status and alerts.
+- **Expandable platform:** A modular design that can be extended with a monitoring dashboard and intelligent event analysis.
 
-## 🧠 Technology Stack
+*The exact availability of each feature depends on firmware integration and testing. Features shown as planned or under development should not be treated as fully operational.*
 
-- **Embedded Systems:** ESP32, ESP32-CAM
-- **Programming:** C/C++ (Arduino framework)
-- **Sensors:** MPU6050, MAX30102, DS18B20
-- **Navigation:** NEO-6M GPS
-- **Communication:** Wi-Fi and serial communication
+## Hardware Components
+
+The current prototype photographs visibly show an ESP32 development board, ESP32-CAM, OLED display, GPS module, push buttons, and additional sensor/electronic modules.
+
+The wider project component plan includes:
+
+| Component | Intended purpose |
+|---|---|
+| ESP32 DevKit | Main controller |
+| ESP32-CAM | Camera functionality |
+| NEO-6M GPS | Location tracking |
+| SSD1306 OLED | Displaying device information |
+| Push buttons | SOS and incident-report activation |
+| Buzzer and LEDs | Audible and visual alerts |
+| MPU6050 | Motion and orientation sensing |
+| MAX30102 | Heart-rate and SpO₂-related sensor readings |
+| DS18B20 | Temperature sensing |
+| Li-Po battery and charging module | Portable power and charging |
+
+*This table describes the project component plan; it does not imply that every listed module is installed or fully functional in the photographed prototype.*
+
+## How CHETAK Is Intended to Work
+
+1. **Detect:** A student activates the SOS/report button, or a configured sensor identifies a relevant event.
+2. **Identify:** The alert is associated with the student's registered identity.
+3. **Locate:** The GPS module obtains available location information.
+4. **Alert:** The system sends the event information to the configured monitoring platform.
+5. **Respond:** Authorized staff can use the received information to coordinate assistance.
+
+## Technology
+
+- **Embedded hardware:** ESP32 and ESP32-CAM
+- **Programming:** C/C++ using the Arduino framework
+- **Location:** NEO-6M GPS
+- **Sensors:** MPU6050, MAX30102, DS18B20 (as supported by the final build)
 - **Display:** SSD1306 OLED
-- **Power Management:** Li-Po battery and TP4056 charging module
+- **Communication:** Wi-Fi, UART, I²C and serial communication
+- **Web demo:** [CHETAK live demo](https://chetak-sandy.vercel.app/)
 
-## 🏗️ System Architecture
+## Live Demo
 
-```text
-        STUDENT
-           |
-     CHETAK ID CARD
-           |
-   +-------+--------+
-   |                |
-SOS / Report     Sensors
-   |                |
-   +-------+--------+
-           |
-       ESP32 MCU
-           |
-   +-------+--------+
-   |                |
- GPS Module     ESP32-CAM
-   |                |
-   +-------+--------+
-           |
-    Wireless Communication
-           |
-   Emergency Monitoring
-           |
-   Alert & Response System
+Explore the deployed CHETAK website:
+
+**https://chetak-sandy.vercel.app/**
+
+The website demonstrates the project's digital interface. Hardware functionality and live device-to-dashboard communication should be evaluated separately according to the features currently integrated and tested.
+
+## Getting Started
+
+Clone the team's repository:
+
+```bash
+git clone https://github.com/Gourishi/chetak.git
+cd chetak
 ```
 
-## 🛠️ Getting Started
+Open the project in your preferred code editor. Follow the setup instructions in the relevant source-code folders. Hardware firmware may require the Arduino IDE, ESP32 board support, and the libraries specified by the code.
 
-### Requirements
+## Privacy and Safety
 
-- ESP32 DevKit V1
-- Required sensors and modules listed above
-- USB data cable
-- Arduino IDE
-- Compatible libraries for the connected modules
+CHETAK is intended as an assistive campus-safety concept. Location and personal information should only be shared with authorized people and handled responsibly. Sensor readings are indicative only and are not a substitute for professional medical equipment or diagnosis.
 
-### Basic Setup
+CHETAK is not a replacement for emergency services or institutional security procedures. Any real-world deployment should be tested thoroughly and follow applicable privacy, safety, and institutional requirements.
 
-1. Clone this repository:
+## Current Development Stage
 
-   ```bash
-   git clone https://github.com/YOUR-USERNAME/YOUR-REPOSITORY.git
-   ```
+**Stage: Physical prototype and software demonstration**
 
-2. Open the project folder.
+The project has a physical hardware prototype and a deployed web demo. Further work includes validating each sensor, testing the SOS and incident-report flows end to end, confirming GPS performance, improving power management, and verifying communication between the wearable and the web platform.
 
-3. Install the required ESP32 board support in Arduino IDE.
+## Future Scope
 
-4. Install the libraries used by the firmware.
+- Reliable real-time communication between the wearable and monitoring dashboard
+- Role-based alerts for authorized faculty and campus security
+- Improved event verification and alert prioritization
+- AI-assisted analysis of validated sensor data
+- Better battery life and a compact custom PCB
+- Usability, privacy, and reliability testing in realistic campus scenarios
 
-5. Connect the hardware according to the circuit diagram.
+## Project Information
 
-6. Configure the Wi-Fi credentials and other required settings in the firmware.
+| Detail | Information |
+|---|---|
+| Project name | CHETAK |
+| Official title | An Intelligent Wearable System for Student Safety and Emergency Response |
+| Domain | IoT, Embedded Systems, AI and Student Safety |
+| Theme | AI for Social Impact |
+| GitHub repository | [Gourishi/chetak](https://github.com/Gourishi/chetak) |
+| Live demo | [chetak-sandy.vercel.app](https://chetak-sandy.vercel.app/) |
+| Development stage | Physical prototype and software demonstration |
 
-7. Select the correct ESP32 board and COM port.
+## Team and Contributions
 
-8. Upload the code and test each module individually before full integration.
-
-*Update the setup instructions and library list according to the final firmware in this repository.*
-
-## 🔐 Privacy & Safety
-
-CHETAK is designed with student privacy and responsible data handling in mind.
-
-- Location information should only be accessed by authorized personnel.
-- Health-related readings should be treated as indicative sensor measurements, not medical diagnoses.
-- Student information must be protected from unauthorized access.
-- Any real-world deployment should follow applicable institutional policies and data protection requirements.
-
-**Important:** CHETAK is an assistive safety prototype, not a replacement for emergency services, professional medical equipment, or institutional security systems.
-
-## 🌍 Social Impact
-
-CHETAK aims to contribute towards:
-
-- Safer and more responsive educational campuses.
-- Faster communication during student emergencies.
-- Improved access to location information when assistance is required.
-- Greater awareness of student safety and well-being.
-- Technology-driven emergency support.
-
-## 📌 Current Development Status
-
-**Project Stage:** Prototype Development
-
-The project focuses on hardware integration, sensor testing, emergency input handling, GPS functionality, and the development of a reliable emergency response workflow.
-
-Further development will focus on improving system reliability, power efficiency, communication, privacy, and overall device usability.
-
-## 🔮 Future Scope
-
-- Real-time emergency monitoring dashboard.
-- Authorized parent, faculty, and campus security notifications.
-- Improved incident verification.
-- Cloud-based event and alert management.
-- Compact PCB design and optimized wearable enclosure.
-- Improved battery life and communication reliability.
-- Intelligent event analysis to reduce false alerts.
-
-## 🤝 Contributions
-
-We welcome suggestions, ideas, and contributions that can improve CHETAK.
-
-If you are interested in contributing:
-
-1. Fork this repository.
-2. Create a new branch.
-3. Make your changes.
-4. Submit a Pull Request with a clear explanation.
-
-## 👨‍💻 Project Information
-
-**Project Name:** CHETAK
-**Official Title:** An Intelligent Wearable System for Student Safety and Emergency Response
-**Domain:** AI, IoT, Embedded Systems & Student Safety
-**Theme:** AI for Social Impact
-**Platform:** ESP32-based Wearable System
-**Development Stage:** Prototype Development
+CHETAK is a team project. Visit the [GitHub repository](https://github.com/Gourishi/chetak) to view the source code and contributor information. Contributions, suggestions, and feedback are welcome.
 
 ---
 
-\<p align="center">
-&#x20; \<strong>CHETAK – Because Every Student Deserves to Feel Safe.\</strong>
-\</p>
-
-\<p align="center">
-&#x20; Building technology for a safer tomorrow. ❤️
-\</p>
+<p align="center">
+  <strong>CHETAK – Because every student deserves to feel safe.</strong><br>
+  Building technology for a safer tomorrow.
+</p>
